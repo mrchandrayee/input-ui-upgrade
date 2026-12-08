@@ -1,0 +1,98 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #15161c;
+  background: #f0f1f4;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: 28px 18px 22px; background: #f0f1f4; }
+.page { width: min(100%, 820px); margin: 0 auto; }
+.hero { text-align: center; margin-bottom: 26px; }
+.hero h1 {
+  margin: 0; color: #3478f6; font-size: clamp(1.7rem, 4vw, 2.55rem);
+  line-height: 1.08; font-weight: 1000; letter-spacing: -.045em;
+}
+.hero p { margin: 3px 0 0; color: #202127; font-size: .78rem; font-weight: 900; }
+.demo { width: min(100%, 620px); margin: 0 auto; }
+.example { margin-bottom: 19px; }
+.example h2 {
+  text-align: center; margin: 0 0 9px; font-size: 1.05rem;
+  line-height: 1.2; font-weight: 850; letter-spacing: -.025em;
+}
+.basic-label { display: block; margin: 0 0 4px 2px; color: #858895; font-size: .59rem; }
+.basic-input {
+  display: block; width: 100%; height: 39px; border: 1px solid #d9dce3;
+  border-radius: 5px; padding: 0 10px; background: #fff; color: #202127;
+  font: inherit; font-size: .65rem; outline: none;
+  box-shadow: 0 1px 2px #161b2a0b; transition: border-color .2s, box-shadow .2s;
+}
+.basic-input:focus { border-color: #9b9eaa; box-shadow: 0 0 0 2px #74798a18; }
+.premium-example { margin-top: 2px; }
+.premium-example h2 { margin-bottom: 9px; }
+.floating-field {
+  position: relative; height: 40px; border: 1px solid #d9dce5; border-radius: 10px;
+  background: #f0f1f4; box-shadow: 0 2px 6px #22283a0a;
+  transition: border-color .22s, box-shadow .22s, background .22s;
+}
+.floating-field label {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  z-index: 1; color: #8d909c; font-size: .63rem; pointer-events: none;
+  transform-origin: left center; transition: top .2s ease, font-size .2s ease, color .2s ease;
+}
+.floating-field input {
+  width: 100%; height: 100%; border: 0; outline: 0; border-radius: inherit;
+  padding: 14px 48px 3px 11px; color: #262735; background: transparent;
+  font: inherit; font-size: .65rem;
+}
+.floating-field input::placeholder { color: transparent; }
+.floating-field:focus-within {
+  border-color: #9990ff; background: #f3f2fa;
+  box-shadow: 0 0 0 2px #8c82ff1e, 0 3px 8px #27204a0b;
+}
+.floating-field:focus-within label,
+.floating-field.has-value label {
+  top: 7px; transform: none; font-size: .49rem; color: #7770e9;
+}
+.counter {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  color: #999ca8; font-size: .54rem; font-variant-numeric: tabular-nums;
+  pointer-events: none; transition: color .2s;
+}
+.floating-field:focus-within .counter { color: #7770e9; }
+.follow {
+  margin: 7px 0 13px; text-align: center; color: #3478f6;
+  font-size: .9rem; font-weight: 950; letter-spacing: -.025em;
+}
+.code-preview {
+  width: min(100%, 620px); margin: 0 auto; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 5px;
+}
+.code-column { min-width: 0; display: grid; gap: 5px; align-content: start; }
+.code-window { min-width: 0; overflow: hidden; background: #1b1c1f; color: #d3d4dc; }
+.window-bar { height: 17px; display: flex; align-items: center; gap: 4px; padding: 0 7px; background: #292a2d; }
+.window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #ff6058; }
+.window-bar i:nth-child(2) { background: #ffc34e; }
+.window-bar i:nth-child(3) { background: #37c96a; }
+.window-bar span { margin-left: auto; color: #b7b8c0; font-size: .48rem; }
+pre { margin: 0; padding: 7px 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: .47rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+footer { margin: 17px 0 0; text-align: center; color: #3478f6; font-size: .7rem; font-weight: 950; }
+@media (min-width: 700px) {
+  body { padding-top: 42px; }
+  .demo { width: min(100%, 620px); }
+  .basic-input, .floating-field { height: 43px; }
+  .code-preview { gap: 7px; }
+  .code-column { gap: 7px; }
+  pre { font-size: .53rem; padding: 9px; }
+}
+@media (max-width: 480px) {
+  body { padding: 23px 14px 18px; }
+  .hero { margin-bottom: 24px; }
+  .hero h1 { font-size: 1.8rem; }
+  .code-preview { gap: 4px; }
+  .code-column { gap: 4px; }
+  pre { font-size: .4rem; padding: 6px; }
+  .follow { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
